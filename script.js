@@ -1,54 +1,6 @@
-const productsData = [
-    // Category: Home Essentials
-    { id: 'he001', name: 'Smart Bulb', price: 47.00, image: 'images/he001.jpeg', category: 'Home Essentials', description: 'Energy efficient LED light bulb.', trending: true, bestSeller: false },
-    { id: 'he002', name: 'Portable Handheld Vacuum', price: 299.99, image: 'images/he002.jpg', category: 'Home Essentials', description: 'Lightweight and powerful vacuum for quick clean-ups around the house.', trending: false, bestSeller: true },
-    { id: 'he003', name: 'Automatic Soap Dispenser', price: 250.00, image: 'images/he003.jpeg', category: 'Home Essentials', description: 'Touchless soap dispenser for hygienic hand washing.', trending: true, bestSeller: false },
-    { id: 'he004', name: 'Digital Kitchen Scale', price: 300.00, image: 'images/he004.jpeg', category: 'Home Essentials', description: 'Accurate digital scale for precise measurements in cooking and baking.', trending: false, bestSeller: false },
-    { id: 'he005', name: 'Reusable Silicone Food Bags (Set of 4)', price: 29.99, image: 'images/he005.jpeg', category: 'Home Essentials', description: 'Eco-friendly and versatile bags for food storage and meal prep.', trending: false, bestSeller: true },
-    { id: 'he006', name: 'Mini Desk Humidifier', price: 200.00, image: 'images/he006.jpg', category: 'Home Essentials', description: 'Compact humidifier for personal use, perfect for office or bedroom.', trending: true, bestSeller: false },
-    { id: 'he007', name: 'Facial brush', price: 35.00, image: 'images/he007.jpeg', category: 'Home Essentials', description: 'Deep scrub face wash', trending: false, bestSeller: false },
-    { id: 'he008', name: 'Magnetic Knife Holder', price: 189.75, image: 'images/he008.jpeg', category: 'Home Essentials', description: 'Space-saving and stylish way to store your kitchen knives safely.', trending: false, bestSeller: false },
-    { id: 'he010', name: 'Aromatherapy Diffuser', price: 399.99, image: 'images/he010.jpeg', category: 'Home Essentials', description: 'Create a relaxing ambiance with essential oils and soft LED lighting.', trending: true, bestSeller: true },
-
-    // Category: Personal Care & Wellness
-    { id: 'pc001', name: 'Electric Toothbrush', price: 100.00, image: 'images/pc001.jpg', category: 'Personal Care & Wellness', description: 'Advanced electric toothbrush for superior plaque removal.', trending: false, bestSeller: true },
-    { id: 'pc002', name: 'Cleaning Brush', price: 60.00, image: 'images/pc002.jpg', category: 'Personal Care & Wellness', description: 'Deep cleansing brush for a radiant and healthy complexion.', trending: true, bestSeller: false },
-    { id: 'pc003', name: 'Travel Size Hand Sanitizer', price: 40.00, image: 'images/pc003.jpg', category: 'Personal Care & Wellness', description: 'Convenient pocket-sized hand sanitizers for on-the-go cleanliness.', trending: false, bestSeller: false },
-    { id: 'pc004', name: 'Portable Mini Fan', price: 99.99, image: 'images/pc004.jpg', category: 'Personal Care & Wellness', description: 'Keep cool anywhere with this compact and powerful mini fan.', trending: true, bestSeller: false },
-    { id: 'pc005', name: 'Jade Roller & Gua Sha Set', price: 150.00, image: 'images/pc005.jpg', category: 'Personal Care & Wellness', description: 'Promote circulation and reduce puffiness with this natural skincare tool set.', trending: false, bestSeller: false },
-    { id: 'pc006', name: 'Water Bottle', price: 120.00, image: 'images/pc006.jpg', category: 'Personal Care & Wellness', description: 'Tracks your hydration and reminds you to drink water throughout the day.', trending: true, bestSeller: true },
-    { id: 'pc007', name: 'Portable Speaker', price: 250.00, image: 'images/pc007.jpg', category: 'Personal Care & Wellness', description: 'Enjoy peaceful sleep and listen to music with this comfortable sleep mask.', trending: false, bestSeller: false },
-    { id: 'pc008', name: 'Compact Hair Dryer', price: 455.00, image: 'images/pc008.jpg', category: 'Personal Care & Wellness', description: 'Lightweight and foldable hair dryer, perfect for travel.', trending: false, bestSeller: false },
-    { id: 'pc009', name: 'UV Sterilizer Box', price: 990.99, image: 'images/pc009.jpg', category: 'Personal Care & Wellness', description: 'Sanitize your phone, keys, and small items with UV-C light.', trending: true, bestSeller: false },
-    { id: 'pc010', name: 'Therapeutic Neck Massager', price: 285.00, image: 'images/pc010.jpg', category: 'Personal Care & Wellness', description: 'Relieve neck and shoulder tension with this portable massager.', trending: false, bestSeller: true },
-
-    // Category: Tech & Gadgets
-    { id: 'tg001', name: 'Wireless Charging Pad', price: 199.99, image: 'images/tg001.jpg', category: 'Tech & Gadgets', description: 'Fast and convenient wireless charging for compatible devices.', trending: true, bestSeller: true },
-    { id: 'tg003', name: 'USB-C Multi-port Adapter', price: 150.00, image: 'images/tg003.jpg', category: 'Tech & Gadgets', description: 'Expand your laptop\'s connectivity with HDMI, USB, and charging ports.', trending: true, bestSeller: false },
-    { id: 'tg004', name: 'Seagate Expansion 500 GB External SSD', price: 1999.90, image: 'images/tg004.jpg', category: 'Tech & Gadgets', description: 'High-speed external solid-state drive for quick data transfer.', trending: false, bestSeller: false },
-    { id: 'tg005', name: 'Smart Pen for Digital Notes', price: 2700.00, image: 'images/tg005.jpg', category: 'Tech & Gadgets', description: 'Digitize your handwritten notes and drawings instantly.', trending: true, bestSeller: false },
-    { id: 'tg006', name: 'Foldable Bluetooth Keyboard', price: 45.00, image: 'images/tg006.jpg', category: 'Tech & Gadgets', description: 'Ultra-portable keyboard for typing on the go with your tablet or phone.', trending: false, bestSeller: false },
-    { id: 'tg007', name: 'Webcam Cover (3-pack)', price: 8.00, image: 'images/tg007.jpg', category: 'Tech & Gadgets', description: 'Ensure your privacy with these simple and effective webcam covers.', trending: false, bestSeller: false },
-    { id: 'tg008', name: 'Cable Organizer Clips (10-pack)', price: 10.00, image: 'images/tg008.jpg', category: 'Tech & Gadgets', description: 'Keep your cables neat and tidy with these adhesive clips.', trending: false, bestSeller: false },
-    { id: 'tg009', name: 'Stylus Pen for Touchscreens', price: 14.99, image: 'images/tg009.jpg', category: 'Tech & Gadgets', description: 'Precision stylus for drawing, writing, and navigating on touch devices.', trending: false, bestSeller: false },
-    { id: 'tg010', name: 'USB LED Strip Lights (5m)', price: 25.00, image: 'images/tg010.jpg', category: 'Tech & Gadgets', description: 'Add ambient lighting to your desk, TV, or shelves with easy USB power.', trending: true, bestSeller: false },
-
-    // Category: Kitchen & Dining
-    { id: 'kd001', name: 'Reusable Coffee Cup', price: 18.00, image: 'images/kd001.jpg', category: 'Kitchen & Dining', description: 'Eco-friendly and stylish reusable cup for your daily coffee.', trending: false, bestSeller: false },
-    { id: 'kd002', name: 'Silicone Baking Mat (2-pack)', price: 16.50, image: 'images/kd002.jpg', category: 'Kitchen & Dining', description: 'Non-stick and reusable mats for healthier baking and easy cleanup.', trending: false, bestSeller: false },
-    { id: 'kd004', name: 'Portable Blender', price: 35.00, image: 'images/kd004.jpg', category: 'Kitchen & Dining', description: 'Make fresh smoothies and shakes on the go with this compact blender.', trending: false, bestSeller: true },
-    { id: 'kd005', name: 'Herb Scissors with 5 Blades', price: 14.00, image: 'images/kd005.jpg', category: 'Kitchen & Dining', description: 'Quickly chop herbs with multiple blades for efficient meal prep.', trending: false, bestSeller: false },
-    { id: 'kd007', name: 'Avocado Slicer Tool', price: 7.50, image: 'images/kd007.jpg', category: 'Kitchen & Dining', description: 'All-in-one tool for splitting, pitting, and slicing avocados.', trending: false, bestSeller: false },
-    { id: 'kd008', name: 'Reusable Produce Bags (Mesh, Set of 6)', price: 15.00, image: 'images/kd008.jpg', category: 'Kitchen & Dining', description: 'Lightweight and breathable bags for grocery shopping and storage.', trending: false, bestSeller: false },
-    { id: 'kd009', name: 'Ice Cube Trays with Lids (2-pack)', price: 11.00, image: 'images/kd009.jpg', category: 'Kitchen & Dining', description: 'Easy-release ice trays with lids to prevent spills and odors.', trending: false, bestSeller: false },
-    { id: 'kd010', name: 'Lemon Squeezer', price: 19.00, image: 'images/kd010.jpg', category: 'Kitchen & Dining', description: 'Durable and efficient tool for extracting juice from lemons and limes.', trending: false, bestSeller: false },
-
-    // Category: Office & Stationery
-    { id: 'os001', name: 'Ergonomic Mouse Pad with Wrist Rest', price: 12.50, image: 'images/os001.jpg', category: 'Office & Stationery', description: 'Comfortable support for your wrist during long hours at the computer.', trending: false, bestSeller: false },
-    { id: 'os002', name: 'Desk Organizer with Phone Stand', price: 20.00, image: 'images/os002.jpg', category: 'Office & Stationery', description: 'Keep your desk tidy with multiple compartments and a convenient phone holder.', trending: true, bestSeller: false },
-    { id: 'os003', name: 'Reusable Smart Notebook', price: 30.00, image: 'images/os003.jpg', category: 'Office & Stationery', description: 'Write, scan, and erase for endless reuse with cloud integration.', trending: false, bestSeller: false },
-    { id: 'os004', name: 'Portable Document Scanner', price: 120.00, image: 'images/os004.jpg', category: 'Office & Stationery', description: 'Quickly digitize documents on the go with this compact scanner.', trending: false, bestSeller: false },
-];
+// Products and settings shown in the shop. Replaced by the database version when Firebase is set up.
+let products = productsData;
+let settings = { ...defaultSettings };
 
 // Global State Variables
 let cart = [];
@@ -75,17 +27,47 @@ const colors = {
 
 // --- Utility Functions ---
 
-// Get unique categories from productsData
+// Make text safe to place inside HTML
+function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// Make an image address safe inside url('...')
+function cssUrl(value) {
+    return String(value ?? '').replace(/['"()\\\s<>]/g, c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'));
+}
+
+// The price the customer pays (sale price if there is one)
+function priceOf(product) {
+    return product.salePrice > 0 && product.salePrice < product.price ? product.salePrice : product.price;
+}
+
+function priceHtml(product) {
+    const now = `R${priceOf(product).toFixed(2)}`;
+    return priceOf(product) < product.price
+        ? `${now} <span class="text-sm font-normal text-gray-500 line-through">R${product.price.toFixed(2)}</span>`
+        : now;
+}
+
+function addButtonHtml(product, sizeClasses) {
+    if (product.inStock === false) {
+        return `<button disabled class="bg-gray-200 text-gray-600 ${sizeClasses} ${colors.rounded} font-semibold w-full cursor-not-allowed mt-auto">Out of stock</button>`;
+    }
+    return `<button onclick="addToCart('${esc(product.id)}')" class="${colors.accentBlue} text-white ${sizeClasses} ${colors.rounded} font-semibold ${colors.shadow} ${colors.transition} hover:opacity-90 w-full mt-auto">Add to Cart</button>`;
+}
+
+// Get unique categories from the products
 function getCategories() {
-    const categoriesSet = new Set(productsData.map(p => p.category));
+    const categoriesSet = new Set(products.map(p => p.category));
     return ['All Products', ...Array.from(categoriesSet)];
 }
 
 // Filter products based on currentCategory and search query
 function getFilteredProducts() {
-    let filtered = currentCategory === 'All Products'
-        ? productsData
-        : productsData.filter(product => product.category === currentCategory);
+    // A search looks through the whole shop, not only the open category
+    let filtered = currentCategory === 'All Products' || searchQuery
+        ? products
+        : products.filter(product => product.category === currentCategory);
     
     if (searchQuery.trim()) {
         filtered = filtered.filter(product => 
@@ -100,12 +82,12 @@ function getFilteredProducts() {
 
 // Get trending products
 function getTrendingProducts() {
-    return productsData.filter(p => p.trending);
+    return products.filter(p => p.trending);
 }
 
 // Get best selling products
 function getBestSellingProducts() {
-    return productsData.filter(p => p.bestSeller);
+    return products.filter(p => p.bestSeller);
 }
 
 // --- Mobile Navigation Functions ---
@@ -138,23 +120,21 @@ function toggleMobileSearch() {
 
 function handleSearch(query) {
     searchQuery = query.trim();
-    
-    if (query.length > 0) {
-        showSearchSuggestions(query);
+
+    if (searchQuery) {
+        showSearchSuggestions(searchQuery);
     } else {
         hideSearchResults();
     }
-    
-    if (currentPage === 'home') {
-        renderProductGrid();
-    }
+
+    navigateTo('home');
 }
 
 function showSearchSuggestions(query) {
     const searchResults = document.getElementById('search-results');
     if (!searchResults) return;
     
-    const suggestions = productsData.filter(product => 
+    const suggestions = products.filter(product => 
         product.name.toLowerCase().includes(query.toLowerCase()) ||
         product.category.toLowerCase().includes(query.toLowerCase())
     ).slice(0, 5);
@@ -164,15 +144,15 @@ function showSearchSuggestions(query) {
         suggestions.forEach(product => {
             html += `
                 <div class="p-3 hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-b-0" 
-                     onclick="selectSearchSuggestion('${product.name}', '${product.id}')">
+                     onclick="selectSearchSuggestion('${esc(product.id)}')">
                     <div class="flex items-center">
                         <div class="w-8 h-8 rounded mr-3 bg-white flex items-center justify-center overflow-hidden">
-                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-contain"
+                            <img src="${esc(product.image)}" alt="${esc(product.name)}" class="w-full h-full object-contain"
                                  onerror="this.onerror=null;this.src='images/placeholder-product.jpg';">
                         </div>
                         <div>
-                            <div class="font-medium text-sm">${product.name}</div>
-                            <div class="text-xs text-gray-500">R${product.price.toFixed(2)} • ${product.category}</div>
+                            <div class="font-medium text-sm">${esc(product.name)}</div>
+                            <div class="text-xs text-gray-500">R${priceOf(product).toFixed(2)} • ${esc(product.category)}</div>
                         </div>
                     </div>
                 </div>
@@ -186,28 +166,14 @@ function showSearchSuggestions(query) {
     }
 }
 
-function selectSearchSuggestion(productName, productId) {
-    document.getElementById('search-input').value = productName;
-    document.getElementById('mobile-search-input').value = productName;
+function selectSearchSuggestion(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    document.getElementById('search-input').value = product.name;
+    document.getElementById('mobile-search-input').value = product.name;
+    searchQuery = product.name;
     hideSearchResults();
-    
-    // Find and scroll to the product
-    const product = productsData.find(p => p.id === productId);
-    if (product) {
-        currentCategory = product.category;
-        searchQuery = productName;
-        navigateTo('home');
-        setTimeout(() => {
-            const productElement = document.querySelector(`[data-product-id="${productId}"]`);
-            if (productElement) {
-                productElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                productElement.classList.add('ring-2', 'ring-blue-300');
-                setTimeout(() => {
-                    productElement.classList.remove('ring-2', 'ring-blue-300');
-                }, 2000);
-            }
-        }, 100);
-    }
+    navigateTo('home');
 }
 
 function hideSearchResults() {
@@ -219,7 +185,28 @@ function hideSearchResults() {
 
 // --- Cart Management Functions ---
 
-function addToCart(product) {
+function saveCart() {
+    try {
+        localStorage.setItem('swifly-cart', JSON.stringify(cart.map(({ id, quantity }) => ({ id, quantity }))));
+    } catch (e) { /* storage unavailable: the cart lasts until the page is closed */ }
+}
+
+// Only ids and quantities are saved, so prices are always the current ones
+function loadCart() {
+    try {
+        const saved = JSON.parse(localStorage.getItem('swifly-cart')) || [];
+        cart = saved.flatMap(({ id, quantity }) => {
+            const product = products.find(p => p.id === id && p.inStock !== false);
+            return product && quantity > 0 ? [{ ...product, quantity }] : [];
+        });
+    } catch (e) {
+        cart = [];
+    }
+}
+
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
     const existingItem = cart.find(item => item.id === product.id);
     if (existingItem) {
         existingItem.quantity += 1;
@@ -241,24 +228,21 @@ function removeFromCart(productId) {
 }
 
 function updateQuantity(productId, newQuantity) {
+    if (newQuantity < 1) {
+        removeFromCart(productId);
+        return;
+    }
     const item = cart.find(item => item.id === productId);
-    if (item) {
-        item.quantity = Math.max(1, newQuantity);
-        if (item.quantity === 0) {
-            removeFromCart(productId);
-        }
-    }
+    if (item) item.quantity = newQuantity;
     updateCartUI();
-    if (currentPage === 'cart') {
-        renderCartPage();
-    }
+    renderCartPage();
 }
 
-function clearCart() {
+function clearCart(message = 'Cart cleared!', type = 'info') {
     cart = [];
     updateCartUI();
     navigateTo('home');
-    showNotification('Cart cleared!', 'info');
+    showNotification(message, type);
 }
 
 // --- Notification System ---
@@ -274,7 +258,7 @@ function showNotification(message, type = 'info') {
     notification.classList.add(bgColor, 'text-white');
     notification.innerHTML = `
         <div class="flex items-center justify-between">
-            <span>${message}</span>
+            <span>${esc(message)}</span>
             <button onclick="this.parentElement.parentElement.remove()" class="ml-2 text-white hover:text-gray-200">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
@@ -304,6 +288,7 @@ function showNotification(message, type = 'info') {
 // --- UI Rendering Functions ---
 
 function updateCartUI() {
+    saveCart();
     const cartCountSpan = document.getElementById('cart-count');
     const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
     if (totalItems > 0) {
@@ -473,28 +458,19 @@ function renderProductCard(product, isTrending = false, isBestSeller = false) {
             flex flex-col p-4 text-center relative
             border ${colors.borderBlue}
             transform hover:scale-105 ${colors.transition}
-        " data-product-id="${product.id}">
+        " data-product-id="${esc(product.id)}">
             ${badgeHtml}
             <div class="w-full h-48 mb-4 flex items-center justify-center bg-white ${colors.rounded} border ${colors.borderBlue} overflow-hidden">
                 <img
-                    src="${product.image}"
-                    alt="${product.name}"
+                    src="${esc(product.image)}"
+                    alt="${esc(product.name)}"
                     class="w-full h-full object-contain p-2"
                     onerror="this.onerror=null;this.src='images/placeholder-product.jpg';"
                 />
             </div>
-            <h3 class="text-sm font-semibold ${colors.primaryDark} mb-2 line-clamp-2">${product.name}</h3>
-            <p class="text-lg font-bold ${colors.secondaryDark} mb-3">R${product.price.toFixed(2)}</p>
-            <button
-                onclick="addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')})"
-                class="
-                    ${colors.accentBlue} text-white px-3 py-2 ${colors.rounded}
-                    font-semibold text-sm ${colors.shadow} ${colors.transition}
-                    hover:opacity-90 w-full
-                "
-            >
-                Add to Cart
-            </button>
+            <h3 class="text-sm font-semibold ${colors.primaryDark} mb-2 line-clamp-2">${esc(product.name)}</h3>
+            <p class="text-lg font-bold ${colors.secondaryDark} mb-3">${priceHtml(product)}</p>
+            ${addButtonHtml(product, 'px-3 py-2 text-sm')}
         </div>
     `;
 }
@@ -509,7 +485,7 @@ function renderProductGrid() {
 
     let productsHtml = `
         <h2 id="product-list-title" class="text-3xl font-bold mb-6 text-center ${colors.primaryDark} mt-6">
-            ${title}
+            ${esc(title)}
         </h2>
     `;
 
@@ -534,31 +510,22 @@ function renderProductGrid() {
                     flex flex-col items-center p-4 text-center relative
                     border ${colors.borderBlue}
                     transform hover:scale-105 ${colors.transition}
-                " data-product-id="${product.id}">
+                " data-product-id="${esc(product.id)}">
                     ${product.trending ? '<span class="absolute top-2 left-2 bg-pink-500 text-white text-xs px-2 py-1 rounded-full trending-badge">Trending</span>' : ''}
                     ${product.bestSeller ? '<span class="absolute top-2 right-2 bg-yellow-500 text-white text-xs px-2 py-1 rounded-full">Best Seller</span>' : ''}
                     
                     <div class="w-full h-48 mb-4 flex items-center justify-center bg-white ${colors.rounded} border ${colors.borderBlue} overflow-hidden">
                         <img
-                            src="${product.image}"
-                            alt="${product.name}"
+                            src="${esc(product.image)}"
+                            alt="${esc(product.name)}"
                             class="w-full h-full object-contain p-2"
                             onerror="this.onerror=null;this.src='images/placeholder-product.jpg';"
                         />
                     </div>
-                    <h3 class="text-lg font-semibold ${colors.primaryDark} mb-2">${product.name}</h3>
-                    <p class="text-sm ${colors.textMuted} mb-3 line-clamp-2">${product.description}</p>
-                    <p class="text-xl font-bold ${colors.secondaryDark} mb-3">R${product.price.toFixed(2)}</p>
-                    <button
-                        onclick="addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')})"
-                        class="
-                            ${colors.accentBlue} text-white px-4 py-2 ${colors.rounded}
-                            font-semibold ${colors.shadow} ${colors.transition}
-                            hover:opacity-90 w-full
-                        "
-                    >
-                        Add to Cart
-                    </button>
+                    <h3 class="text-lg font-semibold ${colors.primaryDark} mb-2">${esc(product.name)}</h3>
+                    <p class="text-sm ${colors.textMuted} mb-3 line-clamp-2">${esc(product.description)}</p>
+                    <p class="text-xl font-bold ${colors.secondaryDark} mb-3">${priceHtml(product)}</p>
+                    ${addButtonHtml(product, 'px-4 py-2')}
                 </div>
             `;
         });
@@ -572,8 +539,13 @@ function clearSearch() {
     document.getElementById('search-input').value = '';
     document.getElementById('mobile-search-input').value = '';
     hideSearchResults();
-    renderProductGrid();
-    updateBreadcrumb();
+    navigateTo('home');
+}
+
+// Back to the front page with no category or search selected
+function goHome() {
+    currentCategory = 'All Products';
+    clearSearch();
 }
 
 function renderHomePage() {
@@ -583,11 +555,11 @@ function renderHomePage() {
     // Hero Section HTML with the background style added
     const heroSectionHtml = `
         <section id="hero-section" class="relative w-full h-96 bg-cover bg-center flex items-center justify-center text-white" 
-                 style="background-image: url('images/banner2.jpg'); background-size: cover; background-position: center;">
+                 style="background-image: url('${cssUrl(settings.heroImage)}'); background-size: cover; background-position: center;">
             <div class="absolute inset-0 bg-black opacity-50"></div>
             <div class="relative z-10 text-center p-4">
-                <h2 class="text-4xl sm:text-5xl font-bold mb-4">Your Daily Essentials, Swiftly Delivered.</h2>
-                <p class="text-lg sm:text-xl mb-8">Discover convenience at your fingertips.</p>
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">${esc(settings.heroTitle)}</h2>
+                <p class="text-lg sm:text-xl mb-8">${esc(settings.heroSubtitle)}</p>
                 <button onclick="scrollToTrending()" class="${colors.accentPink.split(' ').join(' ')} text-white px-8 py-3 ${colors.rounded} font-semibold ${colors.shadow} ${colors.transition} mr-4">
                     Shop Trending
                 </button>
@@ -597,7 +569,8 @@ function renderHomePage() {
             </div>
         </section>
     `;
-    mainContentArea.insertAdjacentHTML('beforeend', heroSectionHtml);
+    // While searching, show results straight away instead of below the banner
+    if (!searchQuery) mainContentArea.insertAdjacentHTML('beforeend', heroSectionHtml);
 
     // Add trending section only if we're not searching and showing all products
     if (!searchQuery && currentCategory === 'All Products') {
@@ -607,8 +580,10 @@ function renderHomePage() {
     // Append Product Grid below
     mainContentArea.insertAdjacentHTML('beforeend', renderProductGrid());
 
-    // ADDED: Append the contact form section
-    mainContentArea.insertAdjacentHTML('beforeend', renderContactFormSection());
+    if (!searchQuery) {
+        mainContentArea.insertAdjacentHTML('beforeend', `<section class="container mx-auto px-4 py-8">${renderContactFormSection()}</section>`);
+        attachContactForm();
+    }
 }
 
 function renderCartPage() {
@@ -616,7 +591,10 @@ function renderCartPage() {
     mainContentArea.innerHTML = '';
 
     const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
-    const totalPrice = cart.reduce((total, item) => total + item.price * item.quantity, 0);
+    const totalPrice = cart.reduce((total, item) => total + priceOf(item) * item.quantity, 0);
+
+    const shipping = totalPrice >= settings.freeShippingFrom ? 0 : settings.shippingFee;
+    const tax = totalPrice * settings.taxRate / 100;
 
     let cartHtml = `
         <div class="container mx-auto p-4">
@@ -649,40 +627,40 @@ function renderCartPage() {
                 <div class="lg:col-span-2">
                     <div class="bg-white ${colors.rounded} ${colors.shadow} p-6 border ${colors.borderPink}">
                         ${cart.map(item => `
-                            <div class="flex items-center justify-between py-4 border-b border-gray-200 last:border-b-0">
+                            <div class="flex flex-wrap items-center justify-between gap-3 py-4 border-b border-gray-200 last:border-b-0">
                                 <div class="flex items-center">
                                     <img
-                                        src="${item.image}"
-                                        alt="${item.name}"
+                                        src="${esc(item.image)}"
+                                        alt="${esc(item.name)}"
                                         class="w-20 h-20 object-cover ${colors.rounded} mr-4 border ${colors.borderBlue}"
-                                        onerror="this.onerror=null;this.src='https://placehold.co/80x80/ffe4e6/000000?text=Img';"
+                                        onerror="this.onerror=null;this.src='images/placeholder-product.jpg';"
                                     />
                                     <div class="flex-grow">
-                                        <h3 class="font-semibold ${colors.primaryDark}">${item.name}</h3>
-                                        <p class="${colors.textMuted} text-sm">${item.category}</p>
-                                        <p class="${colors.textMuted}">R${item.price.toFixed(2)} each</p>
+                                        <h3 class="font-semibold ${colors.primaryDark}">${esc(item.name)}</h3>
+                                        <p class="${colors.textMuted} text-sm">${esc(item.category)}</p>
+                                        <p class="${colors.textMuted}">R${priceOf(item).toFixed(2)} each</p>
                                     </div>
                                 </div>
                                 <div class="flex items-center space-x-4">
                                     <div class="flex items-center border ${colors.borderBlue} ${colors.rounded}">
                                         <button
-                                            onclick="updateQuantity('${item.id}', ${item.quantity - 1})"
+                                            onclick="updateQuantity('${esc(item.id)}', ${item.quantity - 1})"
                                             class="px-3 py-1 ${colors.accentPink.split(' ').join(' ')} text-white ${colors.rounded} ${colors.transition} hover:opacity-90"
                                         >
                                             -
                                         </button>
                                         <span class="px-3 ${colors.primaryDark}">${item.quantity}</span>
                                         <button
-                                            onclick="updateQuantity('${item.id}', ${item.quantity + 1})"
+                                            onclick="updateQuantity('${esc(item.id)}', ${item.quantity + 1})"
                                             class="px-3 py-1 ${colors.accentPink.split(' ').join(' ')} text-white ${colors.rounded} ${colors.transition} hover:opacity-90"
                                         >
                                             +
                                         </button>
                                     </div>
                                     <div class="text-right">
-                                        <div class="font-semibold ${colors.primaryDark}">R${(item.price * item.quantity).toFixed(2)}</div>
+                                        <div class="font-semibold ${colors.primaryDark}">R${(priceOf(item) * item.quantity).toFixed(2)}</div>
                                         <button
-                                            onclick="removeFromCart('${item.id}')"
+                                            onclick="removeFromCart('${esc(item.id)}')"
                                             class="text-red-500 hover:text-red-700 ${colors.transition} text-sm mt-1"
                                             title="Remove from cart"
                                         >
@@ -706,20 +684,20 @@ function renderCartPage() {
                             </div>
                             <div class="flex justify-between">
                                 <span class="${colors.textMuted}">Shipping</span>
-                                <span class="text-green-600">${totalPrice >= 450 ? 'Free' : 'R69.99'}</span>
+                                <span class="text-green-600">${shipping === 0 ? 'Free' : `R${shipping.toFixed(2)}`}</span>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="${colors.textMuted}">Tax</span>
-                                <span class="${colors.primaryDark}">R${(totalPrice * 0.08).toFixed(2)}</span>
-                            </div>
+                            ${tax > 0 ? `<div class="flex justify-between">
+                                <span class="${colors.textMuted}">Tax (${settings.taxRate}%)</span>
+                                <span class="${colors.primaryDark}">R${tax.toFixed(2)}</span>
+                            </div>` : ''}
                             <hr class="my-2">
                             <div class="flex justify-between font-bold text-lg">
                                 <span class="${colors.primaryDark}">Total</span>
-                                <span class="${colors.secondaryDark}">R${(totalPrice * 1.08 + (totalPrice >= 450 ? 0 : 69.99)).toFixed(2)}</span>
+                                <span class="${colors.secondaryDark}">R${(totalPrice + tax + shipping).toFixed(2)}</span>
                             </div>
                         </div>
                         <button
-                            onclick="showNotification('Proceeding to checkout! (This is a demo)', 'success'); clearCart();"
+                            onclick="clearCart('Proceeding to checkout! (This is a demo)', 'success')"
                             class="
                                 ${colors.accentBlue.split(' ').join(' ')} text-white px-6 py-3 ${colors.rounded}
                                 font-semibold ${colors.shadow} ${colors.transition}
@@ -753,7 +731,7 @@ function renderCartPage() {
                         <div class="mt-6 pt-4 border-t border-gray-200">
                             <h4 class="font-semibold text-sm ${colors.primaryDark} mb-2">Order Information:</h4>
                             <ul class="text-xs ${colors.textMuted} space-y-1">
-                                <li>• <strong>Delivery:</strong> 3-5 business days (R69.99 fee for orders under R450)</li>
+                                <li>• <strong>Delivery:</strong> 3-5 business days (R${settings.shippingFee.toFixed(2)} fee for orders under R${settings.freeShippingFrom})</li>
                                 <li>• <strong>Returns:</strong> 30-day return policy for unused items in original packaging</li>
                                 <li>• By placing an order, you agree to our <a href="#" class="text-blue-600 hover:underline">Terms & Conditions</a></li>
                             </ul>
@@ -767,10 +745,8 @@ function renderCartPage() {
     mainContentArea.innerHTML = cartHtml;
 }
 
-function renderContactPage() {
-    const mainContentArea = document.getElementById('main-content-area');
-    mainContentArea.innerHTML = `
-        <div id="contact-page" class="container mx-auto px-4 py-8">
+function renderContactFormSection() {
+    return `
             <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-md overflow-hidden p-6">
                 <h2 class="text-3xl font-bold text-blue-800 mb-6 text-center">Contact Us</h2>
                 
@@ -808,10 +784,29 @@ function renderContactPage() {
                 </form>
                 
                 <div id="form-success" class="hidden mt-6 p-4 bg-green-100 text-green-700 rounded-lg text-center">
-                    Thank you for your message! We'll get back to you soon.
+                    Your email app should now be open with your message. Press send there to finish. If nothing opened, email us at ${esc(settings.contactEmail)}.
                 </div>
             </div>
-            
+    `;
+}
+
+// The site has no mail server, so the form opens the visitor's email app with the message filled in
+function attachContactForm() {
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const data = new FormData(this);
+        const body = `${data.get('message')}\n\nFrom: ${data.get('name')} (${data.get('email')})`;
+        window.location.href = `mailto:${settings.contactEmail}?subject=${encodeURIComponent(data.get('subject'))}&body=${encodeURIComponent(body)}`;
+        document.getElementById('form-success').classList.remove('hidden');
+    });
+}
+
+function renderContactPage() {
+    const mainContentArea = document.getElementById('main-content-area');
+    mainContentArea.innerHTML = `
+        <div id="contact-page" class="container mx-auto px-4 py-8">
+            ${renderContactFormSection()}
+
             <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                 <div class="bg-white p-6 rounded-xl shadow-md">
                     <h3 class="text-xl font-semibold text-blue-800 mb-4">Our Location</h3>
@@ -820,7 +815,7 @@ function renderContactPage() {
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
-                        <p>123 Shopping Street<br>Johannesburg, 2000<br>South Africa</p>
+                        <p>${esc(settings.address).replace(/\n/g, '<br>')}</p>
                     </div>
                 </div>
                 
@@ -831,19 +826,13 @@ function renderContactPage() {
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg>
-                            <span>support@swiflyfare.com</span>
+                            <span>${esc(settings.contactEmail)}</span>
                         </div>
                         <div class="flex items-center">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                             </svg>
-                            <span>084 123 4567</span>
-                        </div>
-                        <div class="flex items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            
+                            <span>${esc(settings.contactPhone)}</span>
                         </div>
                     </div>
                 </div>
@@ -851,40 +840,28 @@ function renderContactPage() {
         </div>
     `;
 
-    
-    // Handle contact form submission
-    document.getElementById('contact-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // Show success message
-        document.getElementById('form-success').classList.remove('hidden');
-        
-        // Reset form
-        this.reset();
-        
-        // Hide success message after 5 seconds
-        setTimeout(() => {
-            document.getElementById('form-success').classList.add('hidden');
-        }, 5000);
-    });
+    attachContactForm();
 }
 
 // --- Navigation Function ---
 
 function navigateTo(page) {
+    if (page !== 'home') hideSearchResults();
+    window.scrollTo(0, 0);
     currentPage = page;
     if (currentPage === 'home') {
-        document.getElementById('main-navbar').classList.remove('hidden');
+        document.getElementById('main-navbar').style.display = '';
         renderHomePage();
     } else if (currentPage === 'cart') {
-        document.getElementById('main-navbar').classList.add('hidden');
+        document.getElementById('main-navbar').style.display = 'none';
         renderCartPage();
     } else if (currentPage === 'contact') {
-        document.getElementById('main-navbar').classList.add('hidden');
+        document.getElementById('main-navbar').style.display = 'none';
         renderContactPage();
     }
     updateCartUI();
     updateBreadcrumb();
+    updateActiveNavButton();
 }
 
 // --- Scroll Functions ---
@@ -901,7 +878,7 @@ function scrollToTrending() {
     if (trendingSection) {
         trendingSection.scrollIntoView({ behavior: 'smooth' });
     } else {
-        navigateTo('home');
+        goHome();
         setTimeout(() => {
             const section = document.getElementById('trending-section');
             if (section) {
@@ -913,18 +890,43 @@ function scrollToTrending() {
 
 // --- Initialization ---
 
-function initApp() {
+// Fill in the footer from the store settings
+function renderFooterSettings() {
+    document.querySelectorAll('[data-setting]').forEach(el => {
+        el.textContent = settings[el.dataset.setting];
+    });
+}
+
+// Load products and settings from Firebase. Without a Firebase config the built-in list is used.
+async function loadStoreData() {
+    if (!firebaseConfig.apiKey) return;
+    const { fetchStore } = await import('./store-data.js');
+    const store = await fetchStore(firebaseConfig);
+    settings = { ...defaultSettings, ...store.settings };
+    if (store.ready) products = store.products;
+}
+
+async function initApp() {
     document.getElementById('current-year').textContent = new Date().getFullYear();
-    
+
+    // Menu links use href="#": stop them jumping to the top of the page
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('a[href="#"]')) e.preventDefault();
+    });
+
+    try {
+        await loadStoreData();
+    } catch (error) {
+        console.error('Could not load the shop:', error);
+        document.getElementById('main-content-area').innerHTML =
+            '<p class="text-center p-16 text-gray-600">We could not load the products. Please check your connection and refresh the page.</p>';
+        return;
+    }
+
+    loadCart();
+    renderFooterSettings();
     renderNavbar();
     navigateTo('home');
-    
-    // Close mobile nav when clicking outside
-    document.addEventListener('click', (e) => {
-        if (isMobileNavOpen && !e.target.closest('#mobile-nav') && !e.target.closest('button[onclick="toggleMobileNav()"]')) {
-            toggleMobileNav();
-        }
-    });
 }
 
 // Run initialization when the DOM is fully loaded

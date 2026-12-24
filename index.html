@@ -35,6 +35,9 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #87c7ed; /* Slightly darker blue */
         }
+        #trending-section, #product-list-title {
+            scroll-margin-top: 90px; /* keep headings clear of the sticky header */
+        }
         .main-content {
             flex-grow: 1;
         }
@@ -107,9 +110,10 @@
         </div>
         <div class="p-4">
             <div class="space-y-2">
-                <a href="#" onclick="navigateTo('index'); toggleMobileNav();" class="block px-4 py-3 rounded-lg hover:bg-blue-50 text-blue-800 font-medium">Home</a>
+                <a href="#" onclick="goHome(); toggleMobileNav();" class="block px-4 py-3 rounded-lg hover:bg-blue-50 text-blue-800 font-medium">Home</a>
                 <a href="#" onclick="scrollToTrending(); toggleMobileNav();" class="block px-4 py-3 rounded-lg hover:bg-blue-50 text-blue-800 font-medium">Trending</a>
                 <a href="#" onclick="navigateTo('cart'); toggleMobileNav();" class="block px-4 py-3 rounded-lg hover:bg-blue-50 text-blue-800 font-medium">Cart</a>
+                <a href="#" onclick="navigateTo('contact'); toggleMobileNav();" class="block px-4 py-3 rounded-lg hover:bg-blue-50 text-blue-800 font-medium">Contact</a>
                 <div class="border-t border-gray-200 pt-4 mt-4">
                     <h3 class="text-sm font-semibold text-gray-600 mb-2">Categories</h3>
                     <div id="mobile-categories" class="space-y-1">
@@ -123,7 +127,7 @@
     <!-- Header Section -->
     <header id="main-header" class="w-full bg-blue-50 shadow-md p-4 flex items-center justify-between sticky top-0 z-10 border-b border-blue-200">
         <!-- Logo -->
-        <div class="flex items-center cursor-pointer" onclick="navigateTo('index')">
+        <div class="flex items-center cursor-pointer" onclick="goHome()">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
@@ -196,7 +200,7 @@
     <nav id="breadcrumb" class="breadcrumb w-full p-3 border-b border-gray-200 hidden">
         <div class="container mx-auto">
             <div class="flex items-center space-x-2 text-sm">
-                <a href="#" onclick="navigateTo('index')" class="text-blue-600 hover:text-blue-800">index</a>
+                <a href="#" onclick="goHome()" class="text-blue-600 hover:text-blue-800">Home</a>
                 <span class="text-gray-400">></span>
                 <span id="breadcrumb-current" class="text-gray-600">All Products</span>
             </div>
@@ -212,7 +216,7 @@
 
     <!-- Main Content Area -->
     <main id="main-content-area" class="main-content">
-        <!-- index page content (hero + trending + product list) or cart page will be rendered here by JavaScript -->
+        <p class="text-center p-16 text-gray-600">Loading products…</p>
     </main>
  
     <!-- Footer Section -->
@@ -226,22 +230,24 @@
                 <div>
                     <h4 class="font-semibold text-gray-600 mb-2">Quick Links</h4>
                     <div class="space-y-1 text-sm">
-                        <a href="#" onclick="navigateTo('index')" class="block hover:text-blue-600">Home</a>
+                        <a href="#" onclick="goHome()" class="block hover:text-blue-600">Home</a>
                         <a href="#" onclick="scrollToTrending()" class="block hover:text-blue-600">Trending</a>
                         <a href="#" onclick="navigateTo('cart')" class="block hover:text-blue-600">Cart</a>
+                        <a href="#" onclick="navigateTo('contact')" class="block hover:text-blue-600">Contact</a>
                     </div>
                 </div>
                 <div>
                     <h4 class="font-semibold text-gray-600 mb-2">Contact</h4>
-                    <p class="text-sm">Email: support@swiflyfare.com</p>
-                    <p class="text-sm">Phone: 084 123 4567</p>
+                    <p class="text-sm">Email: <span data-setting="contactEmail"></span></p>
+                    <p class="text-sm">Phone: <span data-setting="contactPhone"></span></p>
                 </div>
-                <div class="mt-6 pt-6 border-t border-gray-300 text-xs text-gray-500">
+            </div>
+                <div class="mt-6 pt-6 mb-6 border-t border-gray-300 text-xs text-gray-500">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
             <h4 class="font-semibold text-gray-600 mb-2">Shipping Policy</h4>
             <p>Standard delivery: 3-5 business days</p>
-            <p>Free shipping on orders over R450</p>
+            <p>Free shipping on orders over R<span data-setting="freeShippingFrom"></span></p>
         </div>
         <div>
             <h4 class="font-semibold text-gray-600 mb-2">Returns</h4>
@@ -255,13 +261,14 @@
         </div>
     </div>
 </div>
-            </div>
             <hr class="border-gray-300 mb-4">
             <p>&copy; <span id="current-year"></span> Swifly Fare. All rights reserved.</p>
             <p class="mt-2">Designed with convenience in mind.</p>
         </div>
     </footer>
 
+   <script src="firebase-config.js"></script>
+   <script src="products.js"></script>
    <script src="script.js" defer></script>
 
 </body>
