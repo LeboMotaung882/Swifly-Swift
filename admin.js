@@ -94,6 +94,23 @@ async function pickImage(input, preview, maxSide, maxLength) {
     }
 }
 
+// Products saved by an older version of the shop may lack some fields.
+// They start hidden, so you can check them before customers see them.
+function tidy(p) {
+    const price = Number(p.price) || 0;
+    const sale = Number(p.salePrice);
+    return {
+        ...p, price,
+        name: String(p.name || 'Unnamed product'),
+        category: String(p.category || 'Other'),
+        description: String(p.description || ''),
+        salePrice: sale > 0 && sale < price ? sale : null,
+        active: p.active === true,
+        inStock: p.inStock !== false,
+        order: Number(p.order) || 0,
+    };
+}
+
 // --- Saving ---
 
 const withoutId = ({ id, ...data }) => data;
@@ -131,7 +148,7 @@ function render() {
     $('filter-category').value = categories.includes(current) ? current : '';
     $('categories').innerHTML = categories.map(c => `<option value="${esc(c)}">`).join('');
 
-    $('import-box').hidden = products.length > 0 || settings.useDatabase === true;
+    $('import-box').hidden = settings.useDatabase === true;
     $('import').textContent = `Import ${productsData.length} products`;
 
     const list = visibleProducts();
@@ -240,7 +257,9 @@ $('bulk').addEventListener('click', async e => {
 
 $('import').addEventListener('click', async e => {
     e.target.disabled = true;
-    const items = productsData.map((p, order) => ({ ...p, salePrice: null, active: true, inStock: true, order }));
+    // Never overwrite a product that is already in the database
+    const existing = new Set(products.map(p => p.id));
+    const items = productsData.map((p, order) => ({ ...p, salePrice: null, active: true, inStock: true, order })).filter(p => !existing.has(p.id));
     if (await attempt(() => commit(items, [], { useDatabase: true }), `${items.length} products imported`)) render();
     e.target.disabled = false;
 });
@@ -378,14 +397,14 @@ async function onUser(user) {
         render();
         return show('login-view');
     }
+    if (user.email.toLowerCase() !== adminEmail) {
+        return showMessage(`${user.email} is not the admin account. Sign out, then sign in as ${adminEmail}.`, true);
+    }
     showMessage('Loading your shop…');
     try {
-        if (!(await getDoc(doc(db, 'admins', user.uid))).exists()) {
-            return showMessage(`${user.email} is not an admin yet. In the Firebase console, open Firestore and add a document to the "admins" collection with this Document ID: ${user.uid}`, true);
-        }
         const [settingsDoc, productDocs] = await Promise.all([getDoc(doc(db, 'settings', 'store')), getDocs(collection(db, 'products'))]);
         settings = { ...defaultSettings, ...settingsDoc.data() };
-        products = productDocs.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => a.order - b.order);
+        products = productDocs.docs.map(d => tidy({ ...d.data(), id: d.id })).sort((a, b) => a.order - b.order);
         fillSettings();
         render();
         show('admin-view');

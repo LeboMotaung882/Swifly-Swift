@@ -1,21 +1,18 @@
 # Setting up the admin page
 
-Do this once. It takes place at https://console.firebase.google.com. Menu names there can change slightly over time.
+Do this once, in this order, at https://console.firebase.google.com in the swifly-fare project.
 
-1. **Open your project.** Choose the one behind swifly-fare.firebaseapp.com, or create a new one.
-2. **Connect the site.** In Project settings > General > Your apps, add a Web app (the `</>` icon), or open the one you have. Copy `apiKey`, `authDomain`, `projectId` and `appId` into `firebase-config.js`, between the quotes.
-3. **Create your login.** Open Authentication, turn on the Email/Password sign-in method, then in Users add yourself with a strong password. Copy the **User UID** shown next to your name.
-4. **Create the database.** Open Firestore Database and create one in production mode. If asked, keep the database ID `(default)`.
-5. **Protect it.** In the Firestore Rules tab, replace everything with the contents of `firestore.rules` and publish. If this project already uses Firestore for something else, merge the rules instead of replacing them.
-6. **Make yourself an admin.** In the Firestore Data tab, start a collection called `admins`. Paste your User UID as the Document ID, and add any field, for example `name` = your name.
-7. **Upload the site files** to GitHub (and to Firebase Hosting, if you use that address).
-8. **Import your products.** Open `/admin.html` on your site, sign in, and click **Import products**.
-
-To add another admin, repeat steps 3 and 6 for them. To remove one, delete their document in `admins`.
+1. **Admin account.** In Authentication > Users, check that `admin@swifly-fare.com` exists. If not, click Add user and create it with a strong password. Email/Password must be turned on under Sign-in method.
+2. **Rules.** In Firestore > Rules, replace everything with the contents of `firestore.rules` and publish. These are your existing rules plus one new block for store settings.
+3. **Upload** the contents of this folder to GitHub.
+4. **Import.** Open `/admin.html` on your site, sign in and click Import.
 
 ## Good to know
 
+- To publish to swifly-fare.firebaseapp.com, run `npx firebase-tools deploy --only hosting,firestore:rules` in this folder. It publishes the site and the rules together.
+- Until the rules are published, the shop shows the built-in products and the admin page cannot load.
 - Changes appear in the shop when a customer opens or refreshes the page.
 - After importing, edit products only in the admin page. `products.js` is no longer used by the shop.
-- Pictures are shrunk automatically and stored in the database, so you do not need Firebase Storage.
-- Each shop visit reads every visible product once. Watch the Usage tab in Firestore against your plan's daily limit as traffic grows.
+- Hidden products do not show in the shop, but their details are not secret.
+- Products already in the database from an older version appear as hidden. Check them, then tick "In shop".
+- Pictures are shrunk and stored in the database, so Firebase Storage is not needed.

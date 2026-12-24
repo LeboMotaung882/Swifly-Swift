@@ -1,37 +1,45 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // An admin is a signed-in user whose User UID is a document in "admins"
-    function isAdmin() {
-      return request.auth != null
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
-    }
-
-    function validProduct(p) {
-      return p.name is string && p.name.size() > 0 && p.name.size() <= 200
-        && p.category is string && p.category.size() > 0
-        && p.price is number && p.price > 0
-        && (p.salePrice == null || (p.salePrice is number && p.salePrice > 0 && p.salePrice < p.price))
-        && p.active is bool
-        && p.inStock is bool;
-    }
-
-    match /products/{id} {
-      allow read: if resource.data.active == true || isAdmin();
-      allow create, update: if isAdmin() && validProduct(request.resource.data);
-      allow delete: if isAdmin();
-    }
-
-    match /settings/store {
+    // Products - anyone can read, only admin can write
+    match /products/{document=**} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if request.auth != null && 
+        request.auth.token.email == 'admin@swifly-fare.com';
     }
 
-    // Admins can only be added in the Firebase console, never from the website
-    match /admins/{uid} {
-      allow get: if request.auth != null && request.auth.uid == uid;
-      allow write: if false;
+    // Store settings (banner, delivery, tax, contact) - anyone can read, only admin can write
+    match /settings/{document} {
+      allow read: if true;
+      allow write: if request.auth != null && 
+        request.auth.token.email == 'admin@swifly-fare.com';
+    }
+    
+    // Users - only own data
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Carts - only own cart
+    match /carts/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Orders - users can create and read own, admin can read all
+    match /orders/{document=**} {
+      allow read: if request.auth != null && 
+        (resource.data.userId == request.auth.uid ||
+         request.auth.token.email == 'admin@swifly-fare.com');
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null && 
+        request.auth.token.email == 'admin@swifly-fare.com';
+    }
+    
+    // Contact messages - anyone can create, only admin can read
+    match /contacts/{document=**} {
+      allow create: if true;
+      allow read, write: if request.auth != null && 
+        request.auth.token.email == 'admin@swifly-fare.com';
     }
   }
 }

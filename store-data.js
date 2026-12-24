@@ -5,10 +5,14 @@ import { getFirestore, collection, doc, getDoc, getDocs, query, where } from 'ht
 export async function fetchStore(config) {
     const db = getFirestore(initializeApp(config));
     const [settingsDoc, productDocs] = await Promise.all([
-        getDoc(doc(db, 'settings', 'store')),
+        getDoc(doc(db, 'settings', 'store')).catch(error => {
+            // Rules not published yet: use the built-in products and settings
+            if (error.code === 'permission-denied') return null;
+            throw error;
+        }),
         getDocs(query(collection(db, 'products'), where('active', '==', true))),
     ]);
-    const settings = settingsDoc.exists() ? settingsDoc.data() : {};
+    const settings = settingsDoc?.exists() ? settingsDoc.data() : {};
     const products = productDocs.docs
         .map(d => ({ ...d.data(), id: d.id }))
         .sort((a, b) => a.order - b.order);
