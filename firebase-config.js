@@ -10,4 +10,4 @@ const firebaseConfig = {
 };
 
 // The only account that can use admin.html. It must match the email in firestore.rules.
-const adminEmail = 'admin@swifly-fare.com';
+const adminEmail = 'lebo.motaung1955@gmail.com';
